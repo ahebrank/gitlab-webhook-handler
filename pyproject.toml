@@ -1,0 +1,31 @@
+[build-system]
+requires = ["setuptools>=61.0.0", "setuptools-scm[toml]>=8.1,<9", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "gwh"
+dynamic = ["version"]
+description = "Webhook Handler for GitLab"
+readme = "README.md"
+authors = [
+  { name = "Andy Hebrank", email = "ahebrank@gmail.com" }
+]
+license = {text = "Apache License, Version 2.0"}
+requires-python = ">=3.8"
+dependencies = [
+  "Flask>=1.0",
+  "requests>=2.19.0"
+]
+
+[project.urls]
+Homepage = "https://github.com/ahebrank/gitlab-webhook-handler"
+Repository = "https://github.com/ahebrank/gitlab-webhook-handler.git"
+Issues = "https://github.com/ahebrank/gitlab-webhook-handler/issues"
+
+[tool.setuptools]
+packages = ["gwh"]
+
+[project.scripts]
+gwh = "gwh.__main__:main"
+
+[tool.setuptools_scm]

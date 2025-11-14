@@ -1,0 +1,7 @@
+prune .github
+exclude .gitignore
+exclude gwh-uwsgi.ini
+exclude gwh.conf
+exclude gwh.initd
+exclude repos.json.example
+exclude test.json
