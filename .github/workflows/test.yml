@@ -5,7 +5,9 @@ jobs:
     name: build and publish to testpypi
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v2
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
 
       - name: install, test cli
         run: |
@@ -14,10 +16,11 @@ jobs:
 
       - name: install dependencies & build
         run: |
-          pip3 install setuptools wheel
-          python3 setup.py sdist bdist_wheel
+          pip3 install build
+          python3 -m build
 
       - name: publish to Test PyPi
+        if: github.event_name == 'push' && startsWith(github.ref, 'refs/tags/')
         uses: pypa/gh-action-pypi-publish@release/v1
         with:
           skip_existing: true
